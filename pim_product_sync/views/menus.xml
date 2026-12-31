@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_root" name="Product Sync" web_icon="pim_product_sync,static/description/icon.png" sequence="60" groups="base.group_user"/>
+    <menuitem id="menu_products" name="Synced Products" parent="menu_root" action="product_template_action_pim" sequence="10"/>
+    <menuitem id="menu_history" name="Sync History" parent="menu_root" action="pim_sync_log_action" sequence="20"/>
+    <menuitem id="menu_settings" name="Settings" parent="menu_root" action="pim_settings_action" sequence="90" groups="base.group_system"/>
+</odoo>

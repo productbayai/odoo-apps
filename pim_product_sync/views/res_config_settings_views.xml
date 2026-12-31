@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.form.pim</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base_setup.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="Product Sync" string="Product Sync" name="pim_product_sync" logo="/pim_product_sync/static/description/icon.png">
+                    <block title="Connection to Productbay">
+                        <setting id="pim_enabled" help="Off by default. When on, Odoo recognises what the sync user writes. This module sends no data to Productbay; Productbay reads and writes products through the Odoo external API with the user below.">
+                            <field name="pim_sync_enabled"/>
+                            <div class="content-group mt16" invisible="not pim_sync_enabled">
+                                <label for="pim_sync_user_id" class="me-2"/>
+                                <field name="pim_sync_user_id" required="pim_sync_enabled"/>
+                                <div class="text-muted">Use a separate user with rights for products only. Its access decides what Productbay can read.</div>
+                            </div>
+                            <div class="mt8">
+                                <a href="https://productbay.ai/en/privacy" target="_blank">Privacy policy</a>
+                            </div>
+                        </setting>
+                        <setting id="pim_connection" string="Details for Productbay" help="Enter these in Productbay when you create the Odoo channel, together with an API key of the sync user (user menu, Preferences, Account Security)." invisible="not pim_sync_enabled">
+                            <div class="content-group mt16">
+                                <div class="row"><label for="pim_sync_url" class="col-lg-4"/><field name="pim_sync_url" widget="CopyClipboardChar" readonly="1"/></div>
+                                <div class="row"><label for="pim_sync_database" class="col-lg-4"/><field name="pim_sync_database" widget="CopyClipboardChar" readonly="1"/></div>
+                                <div class="row"><label for="pim_sync_login" class="col-lg-4"/><field name="pim_sync_login" readonly="1"/></div>
+                            </div>
+                        </setting>
+                    </block>
+                    <block title="Synced products">
+                        <setting id="pim_protect" help="Name, internal reference, barcode, sales description, image, weight and volume of synced products can only be changed in Productbay.">
+                            <field name="pim_sync_protect"/>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+    <record id="pim_settings_action" model="ir.actions.act_window">
+        <field name="name">Settings</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="target">inline</field>
+        <field name="context">{'module': 'pim_product_sync', 'bin_size': False}</field>
+    </record>
+</odoo>

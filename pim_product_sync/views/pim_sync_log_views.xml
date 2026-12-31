@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="pim_sync_log_view_list" model="ir.ui.view">
+        <field name="name">pim.sync.log.list</field>
+        <field name="model">pim.sync.log</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0">
+                <field name="create_date" string="Synced on"/>
+                <field name="product_tmpl_id"/>
+                <field name="product_id" optional="show"/>
+                <field name="operation" widget="badge" decoration-success="operation == 'create'" decoration-info="operation == 'write'"/>
+                <field name="changed_fields"/>
+                <field name="user_id" optional="hide"/>
+            </list>
+        </field>
+    </record>
+    <record id="pim_sync_log_view_search" model="ir.ui.view">
+        <field name="name">pim.sync.log.search</field>
+        <field name="model">pim.sync.log</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="product_tmpl_id"/>
+                <field name="changed_fields"/>
+                <filter name="created" string="Created" domain="[('operation', '=', 'create')]"/>
+                <filter name="updated" string="Updated" domain="[('operation', '=', 'write')]"/>
+                <separator/>
+                <filter name="date" string="Date" date="create_date"/>
+            </search>
+        </field>
+    </record>
+    <record id="pim_sync_log_action" model="ir.actions.act_window">
+        <field name="name">Sync History</field>
+        <field name="res_model">pim.sync.log</field>
+        <field name="view_mode">list</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No product has been synced yet</p>
+            <p>Switch the product sync on in the settings and send a product from Productbay.</p>
+        </field>
+    </record>
+</odoo>

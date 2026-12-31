@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="product_template_view_form" model="ir.ui.view">
+        <field name="name">product.template.form.pim</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_only_form_view"/>
+        <field name="arch" type="xml">
+            <div name="button_box" position="inside">
+                <button name="action_pim_history" type="object" class="oe_stat_button" icon="fa-refresh" invisible="not pim_managed">
+                    <field name="pim_log_count" widget="statinfo" string="Syncs"/>
+                </button>
+            </div>
+            <notebook position="inside">
+                <page name="pim" string="Product Sync" invisible="not pim_managed">
+                    <group>
+                        <group>
+                            <field name="pim_managed"/>
+                            <field name="pim_last_sync"/>
+                            <field name="pim_missing" invisible="not pim_missing"/>
+                        </group>
+                        <group>
+                            <button name="action_pim_open" type="object" string="Open in Productbay" class="btn-secondary" icon="fa-external-link" colspan="2"/>
+                        </group>
+                    </group>
+                </page>
+            </notebook>
+        </field>
+    </record>
+    <record id="product_template_view_search" model="ir.ui.view">
+        <field name="name">product.template.search.pim</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_search_view"/>
+        <field name="arch" type="xml">
+            <filter name="inactive" position="after">
+                <separator/>
+                <filter name="pim_managed" string="Synced from PIM" domain="[('pim_managed', '=', True)]"/>
+                <filter name="pim_not_managed" string="Not synced from PIM" domain="[('pim_managed', '=', False)]"/>
+            </filter>
+        </field>
+    </record>
+    <record id="product_template_view_list_pim" model="ir.ui.view">
+        <field name="name">product.template.list.pim</field>
+        <field name="model">product.template</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <list create="0">
+                <field name="default_code"/>
+                <field name="name"/>
+                <field name="product_variant_count" string="Variants"/>
+                <field name="list_price"/>
+                <field name="pim_missing"/>
+                <field name="pim_last_sync"/>
+            </list>
+        </field>
+    </record>
+    <record id="product_template_action_pim" model="ir.actions.act_window">
+        <field name="name">Synced Products</field>
+        <field name="res_model">product.template</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_ids" eval="[(5, 0, 0), (0, 0, {'view_mode': 'list', 'view_id': ref('product_template_view_list_pim')}), (0, 0, {'view_mode': 'form', 'view_id': ref('product.product_template_only_form_view')})]"/>
+        <field name="domain">[('pim_managed', '=', True)]</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No synced products yet</p>
+            <p>Products that Productbay sends to Odoo appear here.</p>
+        </field>
+    </record>
+</odoo>
