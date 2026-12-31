@@ -1,6 +1,6 @@
 {
     "name": "PIM Product Sync",
-    "version": "18.0.1.0.0",
+    "version": "19.0.1.0.0",
     "summary": "Receive products from the Productbay PIM, see what was synced and protect it",
     "description": """
 Companion for product data that comes from the Productbay PIM.
