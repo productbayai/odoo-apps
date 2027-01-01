@@ -11,7 +11,7 @@
                 </button>
             </div>
             <notebook position="inside">
-                <page name="pim" string="Product Sync" invisible="not pim_managed">
+                <page name="pim" string="Productbay" invisible="not pim_managed">
                     <group>
                         <group>
                             <field name="pim_managed"/>
@@ -33,8 +33,8 @@
         <field name="arch" type="xml">
             <filter name="inactive" position="after">
                 <separator/>
-                <filter name="pim_managed" string="Synced from PIM" domain="[('pim_managed', '=', True)]"/>
-                <filter name="pim_not_managed" string="Not synced from PIM" domain="[('pim_managed', '=', False)]"/>
+                <filter name="pim_managed" string="Synced from Productbay" domain="[('pim_managed', '=', True)]"/>
+                <filter name="pim_not_managed" string="Not synced from Productbay" domain="[('pim_managed', '=', False)]"/>
             </filter>
         </field>
     </record>

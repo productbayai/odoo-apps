@@ -6,7 +6,7 @@
         <field name="inherit_id" ref="base_setup.res_config_settings_view_form"/>
         <field name="arch" type="xml">
             <xpath expr="//form" position="inside">
-                <app data-string="Product Sync" string="Product Sync" name="pim_product_sync" logo="/pim_product_sync/static/description/icon.png">
+                <app data-string="Productbay" string="Productbay" name="pim_product_sync" logo="/pim_product_sync/static/description/icon.png">
                     <block title="Connection to Productbay">
                         <setting id="pim_enabled" help="Off by default. When on, Odoo recognises what the sync user writes. This module sends no data to Productbay; Productbay reads and writes products through the Odoo external API with the user below.">
                             <field name="pim_sync_enabled"/>
