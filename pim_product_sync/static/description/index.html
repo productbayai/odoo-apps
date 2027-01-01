@@ -1,35 +1,80 @@
 <section class="container py-5">
-    <h1 class="text-center">PIM Product Sync</h1>
-    <p class="lead text-center">Receive product data from the Productbay PIM and keep track of it in Odoo.</p>
+    <h1 class="text-center">AI turns supplier data into structured Odoo products</h1>
+    <p class="lead text-center">Productbay is the AI PIM for retailers, wholesalers and brands. It extracts product data from catalogs, order confirmations and price lists, structures it, fills in what is missing and publishes the products to Odoo automatically.</p>
+    <img class="img-fluid border rounded" src="productbay_screenshot.png" alt="Productbay: AI turns supplier data into structured Odoo products"/>
     <div class="alert alert-info mt-4" role="alert">
-        <strong>External service required.</strong> Products are sent by Productbay, a separate, paid service. You need a Productbay account to sync products. This module is free.
+        <strong>External service required.</strong> This connector is free. Productbay is a separate, paid service and you need an account there to sync products. New to Productbay? Write to <a href="mailto:ben@productbay.ai?subject=Productbay%20for%20Odoo">ben@productbay.ai</a> for a demo and pricing.
     </div>
 </section>
 <section class="container py-4">
-    <h2>See every synced product</h2>
-    <p>One list shows the products that come from your PIM, when they were last synced and which information is still missing: image, sales description, internal reference, barcode or weight.</p>
-    <img class="img-fluid border rounded" src="list.png" alt="List of synced products with missing information and last sync"/>
+    <h2>What changes for you</h2>
+    <div class="row">
+        <div class="col-md-6 py-3">
+            <h4>Without Productbay</h4>
+            <ul>
+                <li>Type product data from PDFs and order confirmations into Odoo</li>
+                <li>Create attributes, values and variants one by one</li>
+                <li>Search the web for images, dimensions and descriptions</li>
+                <li>Notice duplicate barcodes when something goes wrong</li>
+            </ul>
+        </div>
+        <div class="col-md-6 py-3">
+            <h4>With Productbay</h4>
+            <ul>
+                <li>Upload the PDF or Excel file, AI extracts and structures the data</li>
+                <li>Products, variants and attributes are created in Odoo automatically</li>
+                <li>AI finds missing data and images and writes the descriptions</li>
+                <li>Barcode conflicts are found before anything is written</li>
+            </ul>
+        </div>
+    </div>
+    <p>Golfers Paradise, a golf retailer with more than 10,000 products, needs up to 70% less time to bring products online with Productbay.</p>
+</section>
+<section class="container py-4">
+    <h2>1. AI extracts data from PDF and Excel</h2>
+    <p>Upload a PDF catalog, an order confirmation, an invoice, a price list or an Excel file. AI reads the products in it: name, item number, EAN, prices, sizes, colors and technical data.</p>
+    <img class="img-fluid border rounded" src="import.png" alt="PDF and Excel files extracted into products in Productbay"/>
+</section>
+<section class="container py-4">
+    <h2>2. AI structures it</h2>
+    <p>Every supplier names and sorts things differently. Productbay puts the data into your own categories, attributes and variants. You decide once which field goes to which Odoo field, including your own custom fields.</p>
+    <img class="img-fluid border rounded" src="mapping.png" alt="Productbay fields mapped to Odoo product fields"/>
+</section>
+<section class="container py-4">
+    <h2>3. AI fills in what is missing</h2>
+    <p>Dimensions, materials, technical data and images that the supplier left out come from the web, PDF catalogs and supplier portals. AI writes the descriptions in your tone. You see the source of each value and can review it before it goes live.</p>
+    <img class="img-fluid border rounded" src="enrich.png" alt="AI suggestions for missing product attributes in Productbay"/>
+</section>
+<section class="container py-4">
+    <h2>4. Published to Odoo automatically</h2>
+    <p>Finished products are created in Odoo with variants, attributes, category, prices, barcode and images. When data changes in Productbay, the product in Odoo is updated. The same data can also go to your shops and marketplaces, for example Shopify, Shopware or Amazon.</p>
+    <img class="img-fluid border rounded" src="publish.png" alt="Products published from Productbay to Odoo"/>
+</section>
+<section class="container py-4">
+    <h2>See every synced product in Odoo</h2>
+    <p>One list shows all products from Productbay, when they were last synced and what is still missing: image, sales description, internal reference, barcode or weight.</p>
+    <img class="img-fluid border rounded" src="list.png" alt="List of synced products in Odoo with missing information and last sync"/>
 </section>
 <section class="container py-4">
     <h2>Follow each change</h2>
     <p>The sync history lists every product that was created or updated, with the changed fields. Entries are kept for 90 days.</p>
-    <img class="img-fluid border rounded" src="history.png" alt="Sync history with operation and changed fields"/>
+    <img class="img-fluid border rounded" src="history.png" alt="Sync history in Odoo with operation and changed fields"/>
 </section>
 <section class="container py-4">
-    <h2>Protect synced fields</h2>
-    <p>If you want, name, internal reference, barcode, sales description, image, weight and volume of synced products can only be changed in the PIM. Prices, stock, suppliers and accounting stay fully in Odoo's hands.</p>
-    <img class="img-fluid border rounded" src="form.png" alt="Product form with the Product Sync tab"/>
+    <h2>Keep product data in one place</h2>
+    <p>If you want, name, internal reference, barcode, sales description, image, weight and volume of synced products can only be changed in Productbay. Prices, stock, suppliers and accounting stay in your hands in Odoo.</p>
+    <img class="img-fluid border rounded" src="form.png" alt="Odoo product form with the Productbay tab"/>
 </section>
 <section class="container py-4">
-    <h2>Set up</h2>
+    <h2>Set up in five steps</h2>
     <ol>
         <li>Create an internal user for the sync and give it rights for products only.</li>
-        <li>Open <strong>Product Sync &gt; Settings</strong>, switch <strong>Product Sync</strong> on and choose that user.</li>
+        <li>Open <strong>Productbay &gt; Settings</strong> in Odoo, switch <strong>Product Sync</strong> on and choose that user.</li>
         <li>Sign in as that user and create an API key under <strong>Preferences &gt; Account Security</strong>.</li>
         <li>In Productbay, create an Odoo channel with the server URL, database, login and API key.</li>
         <li>Send a product. It appears under <strong>Synced Products</strong>.</li>
     </ol>
-    <img class="img-fluid border rounded" src="settings.png" alt="Settings with connection details and field protection"/>
+    <img class="img-fluid border rounded" src="settings.png" alt="Productbay settings in Odoo with connection details and field protection"/>
 </section>
 <section class="container py-4">
     <h2>Your data</h2>
@@ -39,7 +84,6 @@
         <li>The button <strong>Open in Productbay</strong> opens Productbay in a new tab and passes the internal reference of the product.</li>
         <li>To stop the sync, delete the API key of the sync user.</li>
         <li>Privacy policy: https://productbay.ai/en/privacy</li>
-        <li>Support: <a href="mailto:ben@productbay.ai">ben@productbay.ai</a></li>
     </ul>
 </section>
 <section class="container py-4">
@@ -48,4 +92,8 @@
         <li>Works with Odoo Community and Enterprise on Odoo.sh or your own server. Odoo Online does not allow custom modules.</li>
         <li>Without a Productbay account you can install the module, but no products are synced.</li>
     </ul>
+</section>
+<section class="container py-5 text-center">
+    <h2>Questions or a demo?</h2>
+    <p class="lead">Write to <a href="mailto:ben@productbay.ai?subject=Productbay%20for%20Odoo">ben@productbay.ai</a>. We are happy to show you how Productbay works with Odoo.</p>
 </section>

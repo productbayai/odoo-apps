@@ -53,7 +53,7 @@ class PimSyncMixin(models.AbstractModel):
             return
         labels = self.fields_get(names, ["string"])
         raise UserError(_(
-            "%(fields)s of \"%(product)s\" comes from the PIM. Change it there, or switch the protection off in the Product Sync settings.",
+            "%(fields)s of \"%(product)s\" comes from Productbay. Change it there, or switch the protection off in the Productbay settings.",
             fields=", ".join(labels[name]["string"] for name in names),
             product=locked[0].display_name,
         ))
@@ -63,7 +63,7 @@ class ProductTemplate(models.Model):
     _name = "product.template"
     _inherit = ["product.template", "pim.sync.mixin"]
 
-    pim_managed = fields.Boolean(string="Synced from PIM", readonly=True, copy=False, index=True)
+    pim_managed = fields.Boolean(string="Synced from Productbay", readonly=True, copy=False, index=True)
     pim_last_sync = fields.Datetime(string="Last Product Sync", readonly=True, copy=False)
     pim_missing = fields.Char(string="Missing Information", compute="_compute_pim_missing")
     pim_log_ids = fields.One2many("pim.sync.log", "product_tmpl_id", string="Sync History")
