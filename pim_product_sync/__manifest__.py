@@ -19,7 +19,7 @@ Privacy policy: https://productbay.ai/en/privacy
     "category": "Sales/Sales",
     "author": "Productbay OG",
     "website": "https://productbay.ai",
-    "support": "support@productbay.ai",
+    "support": "ben@productbay.ai",
     "license": "LGPL-3",
     "depends": ["base_setup", "product"],
     "data": [
